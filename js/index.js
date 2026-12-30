@@ -51,19 +51,19 @@ const MOD_REQUEST_ENDPOINT = '/api/mod-request';
                 likes: 0,
                 date: "New release",
                 image: "mods/nissan-z-rz34.jpg",
-                link: "https://ko-fi.com/fivestarrcust0mz",
+                link: "https://ko-fi.com/s/f7c87fa3fd",
                 desc: "Twelve builds, from the 400 hp factory car and the 420 hp NISMO to an 821 hp widebody. Swap every kit panel, choose from nine exhausts with matching engine sounds, and set up the projector, RGB and ambient lights. The cabin really works, with a touchscreen, start-up animations, LED shift lights and carbon trim. Add flames, glowing brakes, airbags and breaking glass, and it's ready to drive, drift or crash.",
                 paid: true
             },
             {
                 id: 10,
-                title: "Lexus GS430",
+                title: "2006 Lexus GS430",
                 category: "beamng",
                 downloads: null,
                 likes: 0,
                 date: "New release",
                 image: "mods/lexus-gs430.jpg",
-                link: "https://ko-fi.com/fivestarrcust0mz",
+                link: "https://ko-fi.com/s/7cb646851a",
                 desc: "Keep it a clean factory luxury sedan, or build a slammed VIP show car, a turbo street car or a welded-diff drifter. Six configs, 12 exhausts, 12 steering wheels, twin or single turbo setups, and custom wheels with stretched tires. The cabin works like a real car: power windows and sunroof, seat memory, a radio that plays your own music, and tail lights that run light shows.",
                 paid: true
             },
@@ -167,7 +167,7 @@ const MOD_REQUEST_ENDPOINT = '/api/mod-request';
 
         const paidModTitles = [
             "2026 Nissan Z (RZ34)",
-            "Lexus GS430",
+            "2006 Lexus GS430",
             "Enkei Tuner Series Wheel Pack",
             "Designer Wheel Pack",
             "Asanti Wheel Pack",
