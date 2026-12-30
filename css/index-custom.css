@@ -1659,3 +1659,14 @@
 }
 .discord-empty-msg { color: #b9bbbe; font-weight: 500; }
 .discord-avatar-fallback-bg { background: #5865F2; }
+
+/* Keep the mod pop-up and its close button on screen on phones */
+@media (max-width: 640px) {
+    #mod-modal .modal {
+        max-height: calc(100dvh - 2.5rem);
+        overflow-y: auto;
+    }
+    #mod-modal #modal-image {
+        height: 12rem;
+    }
+}

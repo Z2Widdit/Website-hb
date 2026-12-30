@@ -41,7 +41,32 @@ const MOD_REQUEST_ENDPOINT = '/api/mod-request';
         }
 
         // Mod data (based on Modland profile)
+        // downloads: null shows "New" until there is a real count
         const mods = [
+            {
+                id: 9,
+                title: "2026 Nissan Z (RZ34)",
+                category: "beamng",
+                downloads: null,
+                likes: 0,
+                date: "New release",
+                image: "mods/nissan-z-rz34.jpg",
+                link: "https://ko-fi.com/fivestarrcust0mz",
+                desc: "Twelve builds, from the 400 hp factory car and the 420 hp NISMO to an 821 hp widebody. Swap every kit panel, choose from nine exhausts with matching engine sounds, and set up the projector, RGB and ambient lights. The cabin really works, with a touchscreen, start-up animations, LED shift lights and carbon trim. Add flames, glowing brakes, airbags and breaking glass, and it's ready to drive, drift or crash.",
+                paid: true
+            },
+            {
+                id: 10,
+                title: "Lexus GS430",
+                category: "beamng",
+                downloads: null,
+                likes: 0,
+                date: "New release",
+                image: "mods/lexus-gs430.jpg",
+                link: "https://ko-fi.com/fivestarrcust0mz",
+                desc: "Keep it a clean factory luxury sedan, or build a slammed VIP show car, a turbo street car or a welded-diff drifter. Six configs, 12 exhausts, 12 steering wheels, twin or single turbo setups, and custom wheels with stretched tires. The cabin works like a real car: power windows and sunroof, seat memory, a radio that plays your own music, and tail lights that run light shows.",
+                paid: true
+            },
             {
                 id: 1,
                 title: "Enkei Tuner Series Wheel Pack",
@@ -141,6 +166,8 @@ const MOD_REQUEST_ENDPOINT = '/api/mod-request';
         ];
 
         const paidModTitles = [
+            "2026 Nissan Z (RZ34)",
+            "Lexus GS430",
             "Enkei Tuner Series Wheel Pack",
             "Designer Wheel Pack",
             "Asanti Wheel Pack",
@@ -148,6 +175,12 @@ const MOD_REQUEST_ENDPOINT = '/api/mod-request';
             "Midnight Wheel Pack",
             "Artis Forged Apex Series I"
         ];
+
+        function modDownloadStat(mod) {
+            return mod.downloads == null
+                ? '<span class="font-medium">New</span>'
+                : `<span class="font-medium">${mod.downloads.toLocaleString()}</span> <span class="text-white/50">dl</span>`;
+        }
 
         // Render mod cards
         function renderMods(filteredMods = mods) {
@@ -163,8 +196,9 @@ const MOD_REQUEST_ENDPOINT = '/api/mod-request';
                              data-fallback="https://picsum.photos/id/1015/600/400" alt="${escapeHtml(mod.title)} mod preview">
                         ${showDollarSign ? `<div class="absolute top-3 left-3 text-3xl font-black text-yellow-400 drop-shadow-lg mod-paid-badge">$</div>` : ''}
                         <div class="absolute top-3 right-3 px-3 py-1 text-[10px] font-semibold rounded-full bg-black/70 backdrop-blur flex items-center gap-1">
-                            <i class="fa-solid fa-download text-[10px]"></i> 
-                            <span>${mod.downloads.toLocaleString()}</span>
+                            ${mod.downloads == null
+                                ? '<span>New</span>'
+                                : `<i class="fa-solid fa-download text-[10px]"></i> <span>${mod.downloads.toLocaleString()}</span>`}
                         </div>
                         <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 h-16"></div>
                     </div>
@@ -246,7 +280,7 @@ const MOD_REQUEST_ENDPOINT = '/api/mod-request';
             const stats = document.getElementById('modal-stats');
             stats.innerHTML = `
                 <div class="flex justify-end items-center gap-2 text-sm">
-                    <div><span class="font-medium">${mod.downloads.toLocaleString()}</span> <span class="text-white/50">dl</span></div>
+                    <div>${modDownloadStat(mod)}</div>
                     <div class="text-amber-400"><i class="fa-solid fa-heart"></i> ${mod.likes}</div>
                 </div>
             `;
@@ -306,7 +340,7 @@ const MOD_REQUEST_ENDPOINT = '/api/mod-request';
             if (stats) {
                 stats.innerHTML = `
                     <div class="flex justify-end items-center gap-2 text-sm">
-                        <div><span class="font-medium">${currentMod.downloads.toLocaleString()}</span> <span class="text-white/50">dl</span></div>
+                        <div>${modDownloadStat(currentMod)}</div>
                         <div class="text-amber-400"><i class="fa-solid fa-heart"></i> ${currentMod.likes}</div>
                     </div>
                 `;
