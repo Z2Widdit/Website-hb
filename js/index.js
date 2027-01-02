@@ -1057,24 +1057,12 @@ const MOD_REQUEST_ENDPOINT = '/api/mod-request';
             return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
         }
 
-        function syncNavLogo(theme) {
-            const video = document.getElementById('nav-logo-video');
-            if (!video) return;
-
-            if (theme === 'light') {
-                video.pause();
-            } else {
-                video.play().catch(() => {});
-            }
-        }
-
         function applyTheme(theme) {
             const next = theme === 'light' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-theme', next);
             try {
                 localStorage.setItem('fsc-theme', next);
             } catch (e) {}
-            syncNavLogo(next);
         }
 
         function toggleTheme() {
@@ -1932,23 +1920,6 @@ const MOD_REQUEST_ENDPOINT = '/api/mod-request';
             setupKeyboard();
             initContentVideo();
             initDiscordWidgetWhenVisible();
-
-            const logoVideo = document.getElementById('nav-logo-video');
-            if (logoVideo) {
-                if (isLowPerfDevice()) {
-                    logoVideo.preload = 'none';
-                }
-                if (getTheme() === 'dark') {
-                    const playLogo = () => {
-                        if (getTheme() === 'dark') logoVideo.play().catch(() => {});
-                    };
-                    if (!isLowPerfDevice()) playLogo();
-                    document.addEventListener('click', playLogo, { once: true });
-                    document.addEventListener('touchstart', playLogo, { once: true });
-                } else {
-                    syncNavLogo(getTheme());
-                }
-            }
 
             runWhenIdle(() => {
                 initGtaMenuHoverSounds();
