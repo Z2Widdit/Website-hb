@@ -460,10 +460,56 @@
             background-color: rgba(255,255,255,0.03);
         }
 
-        /* === FiveStarrCust0mz LOGO FONT MATCH ===
-           Matched to the metallic chrome 3D display font in FSF oficial tras.png
-           Heavy condensed bold + bevel effects for that signature look.
+        /* === FiveStarr Cust0mz title ===
+           Vector lettering traced from the spinning logo.
+           "Five" = gold, "Starr" = diamond blue, glint on that line only.
         */
+        .fsc-title {
+            width: min(24rem, calc(100vw - 3rem));
+            max-width: 100%;
+        }
+
+        .fsc-lettering {
+            display: block;
+            width: 100%;
+            height: auto;
+            overflow: hidden;
+        }
+
+        .fsc-lettering path {
+            paint-order: stroke;
+            stroke-linejoin: round;
+        }
+
+        .fsc-letters-five {
+            fill: #fcd34d;
+            stroke: #3f2a00;
+            stroke-width: 20px;
+        }
+
+        .fsc-letters-starr {
+            fill: #67e8f9;
+            stroke: #0a2a3a;
+            stroke-width: 20px;
+        }
+
+        .fsc-letters-cust {
+            fill: #fff;
+            stroke: #0f0f14;
+            stroke-width: 26px;
+        }
+
+        .fsc-glint {
+            fill: rgba(255, 255, 255, 0.85);
+            animation: fsc-glint 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+
+        @keyframes fsc-glint {
+            0% { transform: skewX(-25deg) translateX(0); }
+            35%, 100% { transform: skewX(-25deg) translateX(2700px); }
+        }
+
+        /* === Small brand name on the creator card === */
         .fsc-brand {
             font-family: 'Anton', 'Impact', 'Arial Black', 'Haettenschweiler', sans-serif;
             font-weight: 900;
@@ -483,22 +529,6 @@
             filter: contrast(1.15);
         }
 
-        /* Slight variation for the flowing "FiveStarr" top line to emulate the logo curves */
-        .fsc-top {
-            font-size: 1.05em;
-            letter-spacing: -1.5px;
-            font-weight: 900;
-        }
-
-        .fsc-bottom {
-            font-size: 0.88em;
-            letter-spacing: -2.2px;
-            margin-top: -0.25em;
-        }
-
-        /* === Gold + Diamond Blue + Dazzle/Glint for "FiveStarr" ===
-           Matches user request: "Five" = gold, "Starr" = diamond blue, dazzle on that part only.
-        */
         .five-gold {
             color: #fcd34d; /* rich warm gold */
             -webkit-text-stroke: 1.2px #3f2a00;
@@ -509,48 +539,6 @@
             color: #67e8f9; /* diamond / icy blue */
             -webkit-text-stroke: 1.2px #0a2a3a;
             text-shadow: 0 0 8px rgba(103, 232, 249, 0.55);
-        }
-
-        .dazzle {
-            position: relative;
-            display: inline-block;
-            overflow: hidden;
-        }
-
-        .dazzle::after {
-            content: '';
-            position: absolute;
-            top: -80%;
-            left: -250%;
-            width: 55%;
-            height: 260%;
-            background: linear-gradient(
-                130deg,
-                transparent 10%,
-                rgba(255, 255, 255, 0.98) 45%,
-                rgba(255,255,255,0.75) 52%,
-                transparent 90%
-            );
-            transform: skewX(-25deg);
-            animation: dazzle-glint 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-            pointer-events: none;
-            z-index: 1;
-            mix-blend-mode: screen;
-        }
-
-        @keyframes dazzle-glint {
-            0% {
-                left: -250%;
-                top: -80%;
-            }
-            35% {
-                left: 280%;
-                top: 70%;
-            }
-            100% {
-                left: 280%;
-                top: 70%;
-            }
         }
 
         /* === Mouse Interactive Enhancements === */
