@@ -474,9 +474,6 @@
             width: 100%;
             height: auto;
             overflow: hidden;
-        }
-
-        .fsc-lettering path {
             paint-order: stroke;
             stroke-linejoin: round;
         }
@@ -509,36 +506,11 @@
             35%, 100% { transform: skewX(-25deg) translateX(2700px); }
         }
 
-        /* === Small brand name on the creator card === */
-        .fsc-brand {
-            font-family: 'Anton', 'Impact', 'Arial Black', 'Haettenschweiler', sans-serif;
-            font-weight: 900;
-            letter-spacing: -2.8px;
-            line-height: 0.88;
-            text-transform: none;
-        }
-
-        .fsc-chrome {
-            color: #f0f0f0;
-            -webkit-text-stroke: 2.5px #0f0f14;
-            text-shadow: 
-                0 3px 0 #111,
-                0 -1px 1px #666,
-                2px 2px 0 #222,
-                -1px -1px 1px #555;
-            filter: contrast(1.15);
-        }
-
-        .five-gold {
-            color: #fcd34d; /* rich warm gold */
-            -webkit-text-stroke: 1.2px #3f2a00;
-            text-shadow: 0 0 8px rgba(252, 211, 77, 0.55);
-        }
-
-        .starr-blue {
-            color: #67e8f9; /* diamond / icy blue */
-            -webkit-text-stroke: 1.2px #0a2a3a;
-            text-shadow: 0 0 8px rgba(103, 232, 249, 0.55);
+        /* Same lettering, small, on the creator card */
+        .fsc-card-name {
+            width: 11rem;
+            max-width: 100%;
+            margin-bottom: 0.5rem;
         }
 
         /* === Mouse Interactive Enhancements === */
